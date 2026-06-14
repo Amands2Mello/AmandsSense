@@ -135,7 +135,11 @@ namespace AmandsSense
 
         private void Awake()
         {
-            Debug.LogError("Sense Awake()");
+            CreateHook();
+        }
+        private void CreateHook()
+        {
+            if (Hook != null) return;
             Hook = new GameObject("AmandsSense");
             AmandsSenseClassComponent = Hook.AddComponent<AmandsSenseClass>();
             AmandsSenseClass.SenseAudioSource = Hook.AddComponent<AudioSource>();
@@ -143,6 +147,7 @@ namespace AmandsSense
         }
         private void Start()
         {
+            CreateHook(); // Ensure Hook exists even if Awake didn't fire (SPT 4.0 compatibility)
             Version = Config.Bind("Versioning", "Version", "0.0.0", new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 1, ReadOnly = true, IsAdvanced = true }));
 
             if (Version.Value == "0.0.0")
