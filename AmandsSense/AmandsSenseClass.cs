@@ -12,7 +12,7 @@ using UnityEngine.Networking;
 using EFT.Interactive;
 using System.Linq;
 using SPT.Common.Utils;
-using Sirenix.Utilities;
+
 using UnityEngine.UI;
 using TMPro;
 using static EFT.Player;
@@ -465,17 +465,25 @@ namespace AmandsSense
         {
             if (onlySounds) goto OnlySounds;
 
-            string[] Files = Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory + "/BepInEx/plugins/Sense/images/", "*.png");
-            foreach (string File in Files)
+            string imagePath = AppDomain.CurrentDomain.BaseDirectory + "/BepInEx/plugins/Sense/images/";
+            if (Directory.Exists(imagePath))
             {
-                LoadSprite(File);
+                string[] Files = Directory.GetFiles(imagePath, "*.png");
+                foreach (string File in Files)
+                {
+                    LoadSprite(File);
+                }
             }
 
             OnlySounds:
-            string[] AudioFiles = Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory + "/BepInEx/plugins/Sense/sounds/");
-            foreach (string File in AudioFiles)
+            string audioPath = AppDomain.CurrentDomain.BaseDirectory + "/BepInEx/plugins/Sense/sounds/";
+            if (Directory.Exists(audioPath))
             {
-                LoadAudioClip(File);
+                string[] AudioFiles = Directory.GetFiles(audioPath);
+                foreach (string File in AudioFiles)
+                {
+                    LoadAudioClip(File);
+                }
             }
         }
         async static void LoadSprite(string path)
